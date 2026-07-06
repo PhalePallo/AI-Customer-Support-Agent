@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  ai-agent:
+    build: ./ai-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./ai-agent/src:/app/src
+      - ./ai-agent/package.json:/app/package.json
+
+  waha:
+    image: devlike/whatsapp-http-api:latest
+    ports:
+      - "3000:3000"
+    environment:
+      WHATSAPP_HOOK_URL: http://ai-agent:8000/webhooks/waha
+    volumes:
+      - waha_data:/app/sessions
+
+volumes:
+  waha_data:
